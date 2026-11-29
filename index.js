@@ -334,14 +334,14 @@ function startCelebration () {
 
     const y = 10 + Math.random() * 60
 
-    const colors = ['#ffffff', '#ffd166', '#7bdff2', '#b8f2e6', '#cdb4db']
+    const colors = ['#ffffff', '#ff1744', '#ff69b4', '#ffd700', '#00e5ff', '#76ff03', '#b388ff', '#ff9100']
 
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 30; i++) {
       const piece = document.createElement('div')
 
-      const angle = (Math.PI * 2 * i) / 20
+      const angle = (Math.PI * 2 * i) / 30
 
-      const distance = 90 + Math.random() * 110
+     const distance = 120 + Math.random() * 150
 
       const size = 8 + Math.random() * 9
 
