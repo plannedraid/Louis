@@ -1,0 +1,987 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    background: #16191d;
+    color: #f7f2e8;
+    font-family: Arial, sans-serif;
+}
+
+
+#site-content {
+    display: none;
+}
+
+
+body.started #site-content {
+    display: block;
+}
+
+
+/* -------------------------------- */
+/*           START SCREEN           */
+/* -------------------------------- */
+
+#start-screen {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 20px 0;
+
+    background: #16191d;
+
+    z-index: 9999;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+
+#start-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+.start-content {
+    width: 100%;
+    max-width: 850px;
+
+    padding: 20px 30px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+.start-image-crop {
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+
+    margin: 0 auto 25px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+}
+
+
+.start-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+}
+
+
+.start-copy {
+    max-width: 720px;
+
+    margin: 0 auto 28px;
+}
+
+
+.intro-kicker {
+    display: inline-block;
+
+    margin-bottom: 14px;
+
+    padding: 7px 15px;
+
+    background: #39475a;
+
+    border: 1px solid #6c7d92;
+
+    border-radius: 20px;
+
+    color: #f7f2e8;
+
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: .4px;
+}
+
+
+.start-text {
+    color: #f7f2e8;
+
+    font-size: 1.18rem;
+
+    line-height: 1.7;
+}
+
+
+.start-buttons {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+#start-button,
+#russian-button {
+    padding: 16px 30px;
+
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    background: #e7dccb;
+    color: #2a2d33;
+
+    border: none;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(12px);
+
+    transition:
+        opacity .8s ease,
+        visibility .8s ease,
+        transform .35s ease,
+        background-color .25s ease;
+}
+
+
+#start-button.show,
+#russian-button.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+#start-button:hover,
+#russian-button:hover {
+    transform: scale(1.06);
+
+    background: #d3c3ad;
+}
+
+
+/* -------------------------------- */
+/*         HERO / WATERFALL         */
+/* -------------------------------- */
+
+#hero {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #104fa6;
+}
+
+
+#hero::before {
+    content: "♥";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    font-size: 1650px;
+
+    color: #e96b82;
+
+    line-height: 1;
+
+    z-index: 1;
+}
+
+
+#hero::after {
+    content: "♥";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    font-size: 1300px;
+
+    color: #ffd9e2;
+
+    line-height: 1;
+
+    z-index: 2;
+}
+
+
+#hero .paw-scatter {
+    z-index: 0;
+}
+
+
+#video-rain {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 6;
+}
+
+
+#celebration-layer {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 8;
+}
+
+
+.hero-content {
+    position: relative;
+
+    z-index: 10;
+
+    width: 45%;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+.hero-content h1 {
+    font-size: 3rem;
+
+    margin-bottom: 15px;
+
+    color: #2b2d33;
+}
+
+
+.hero-content p {
+    font-size: 1.25rem;
+
+    color: #5f6068;
+}
+
+
+/* -------------------------------- */
+/*       FALLING LOUIS VIDEOS       */
+/* -------------------------------- */
+
+.raining-video {
+    position: absolute;
+
+    top: -350px;
+
+    width: 240px;
+    height: 320px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+    transform:
+        rotate(var(--angle));
+
+    animation-name: videoFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, .35);
+}
+
+
+@keyframes videoFall {
+
+    from {
+        top: -350px;
+
+        transform:
+            rotate(var(--angle));
+    }
+
+    to {
+        top: 115vh;
+
+        transform:
+            rotate(var(--angle));
+    }
+
+}
+
+
+/* -------------------------------- */
+/*       LARGE SCATTERED PAWS       */
+/* -------------------------------- */
+
+.louis-memories {
+    position: relative;
+
+    overflow: visible;
+}
+
+
+.louis-gallery,
+.louis-ending {
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.paw-scatter {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+
+.paw-print {
+    position: absolute;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%235c4937'%3E%3Cellipse cx='60' cy='78' rx='24' ry='20'/%3E%3Cellipse cx='29' cy='42' rx='10' ry='15' transform='rotate(-18 29 42)'/%3E%3Cellipse cx='50' cy='26' rx='10' ry='15' transform='rotate(-6 50 26)'/%3E%3Cellipse cx='71' cy='26' rx='10' ry='15' transform='rotate(6 71 26)'/%3E%3Cellipse cx='91' cy='42' rx='10' ry='15' transform='rotate(18 91 42)'/%3E%3C/g%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+
+
+#hero .paw-print {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%23251b16'%3E%3Cellipse cx='60' cy='78' rx='24' ry='20'/%3E%3Cellipse cx='29' cy='42' rx='10' ry='15' transform='rotate(-18 29 42)'/%3E%3Cellipse cx='50' cy='26' rx='10' ry='15' transform='rotate(-6 50 26)'/%3E%3Cellipse cx='71' cy='26' rx='10' ry='15' transform='rotate(6 71 26)'/%3E%3Cellipse cx='91' cy='42' rx='10' ry='15' transform='rotate(18 91 42)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+
+.moments-banner,
+.louis-memories h2,
+.memories-layout,
+.louis-gallery h2,
+.gallery-subtitle,
+.gallery-cards,
+.ending-layout {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* -------------------------------- */
+/*             MEMORIES             */
+/* -------------------------------- */
+
+.louis-memories {
+    min-height: 100vh;
+
+    padding: 80px 8%;
+
+    background: #eef2e8;
+}
+
+
+.moments-banner {
+    display: block;
+
+    width: 100%;
+    max-width: 900px;
+    height: 260px;
+
+    object-fit: cover;
+
+    margin:
+        0 auto 35px;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, .18);
+}
+
+
+.louis-memories h2 {
+    text-align: center;
+
+    font-size: 2.3rem;
+
+    margin-bottom: 60px;
+
+    color: #2f3742;
+}
+
+
+.memories-layout {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 70px;
+}
+
+
+.memories-left {
+    flex: 1;
+
+    max-width: 760px;
+}
+
+
+.memory-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 35px;
+
+    margin-bottom: 45px;
+}
+
+
+.memory-media {
+    width: 260px;
+
+    flex-shrink: 0;
+}
+
+
+.memory-media img,
+.memory-media video {
+    width: 100%;
+
+    max-height: 340px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, .18);
+}
+
+
+.memory-stack {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+    width: 320px;
+}
+
+
+.memory-stack img {
+    width: 100%;
+}
+
+
+.memory-stack .first-post-card {
+    width: 100%;
+
+    height: auto;
+
+    max-height: none;
+
+    object-fit: contain;
+}
+
+
+.memory-chat {
+    position: relative;
+
+    max-width: 360px;
+
+    padding: 20px 24px;
+
+    background: #d9dfe7;
+
+    border-radius: 24px;
+
+    color: #2f3742;
+
+    font-size: 1.1rem;
+
+    line-height: 1.5;
+
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, .1);
+}
+
+
+.memory-chat::before {
+    content: "";
+
+    position: absolute;
+
+    left: -14px;
+
+    top: 28px;
+
+    border-top:
+        10px solid transparent;
+
+    border-bottom:
+        10px solid transparent;
+
+    border-right:
+        16px solid #d9dfe7;
+}
+
+
+.memories-feature {
+    width: 360px;
+
+    flex-shrink: 0;
+
+    position: sticky;
+
+    top: 40px;
+}
+
+
+.memories-feature video {
+    width: 100%;
+
+    max-height: 700px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 26px;
+
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, .2);
+}
+
+
+.feature-caption {
+    margin-top: 14px;
+
+    text-align: center;
+
+    font-size: 1.05rem;
+    font-weight: 600;
+
+    color: #53677d;
+}
+
+
+/* -------------------------------- */
+/*              GALLERY             */
+/* -------------------------------- */
+
+.louis-gallery {
+    padding: 90px 6%;
+
+    background: #e1e5ea;
+
+    text-align: center;
+}
+
+
+.louis-gallery h2 {
+    font-size: 2.4rem;
+
+    margin-bottom: 10px;
+
+    color: #2f3742;
+}
+
+
+.gallery-subtitle {
+    color: #65707f;
+
+    font-size: 1.05rem;
+
+    margin-bottom: 50px;
+}
+
+
+.gallery-cards {
+    display: flex;
+
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 28px;
+
+    max-width: 1500px;
+
+    margin: auto;
+}
+
+
+.gallery-card {
+    flex: 1;
+
+    max-width: 450px;
+
+    padding: 28px;
+
+    background: #f8f3ea;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, .12);
+}
+
+
+.gallery-card h3 {
+    margin-bottom: 22px;
+
+    font-size: 1.4rem;
+
+    color: #4e6278;
+}
+
+
+.gallery-viewer {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+}
+
+
+.gallery-viewer img {
+    width: 300px;
+    height: 420px;
+
+    object-fit: contain;
+
+    background: #e7e2da;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, .15);
+}
+
+
+.gallery-arrow {
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #60758c;
+
+    color: #fff;
+
+    font-size: 2rem;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        background .2s ease;
+}
+
+
+.gallery-arrow:hover {
+    transform:
+        scale(1.1);
+
+    background: #465b71;
+}
+
+
+.gallery-counter {
+    margin-top: 18px;
+
+    color: #6b7480;
+
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+
+/* -------------------------------- */
+/*              ENDING              */
+/* -------------------------------- */
+
+.louis-ending {
+    min-height: 90vh;
+
+    padding: 100px 4% 90px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #104fa6;
+}
+
+
+.ending-layout {
+    width: 100%;
+
+    max-width: 1500px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 35px;
+}
+
+
+.ending-video {
+    width: 300px;
+
+    flex-shrink: 0;
+}
+
+
+.ending-video video {
+    width: 100%;
+    height: 520px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 16px 45px rgba(0, 0, 0, .45);
+}
+
+
+.ending-card {
+    width: 100%;
+
+    max-width: 650px;
+
+    padding: 55px 50px;
+
+    background: #e4dccf;
+
+    color: #2f3742;
+
+    text-align: center;
+
+    border-radius: 32px;
+
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, .35);
+}
+
+
+.ending-paw {
+    display: block;
+
+    font-size: 2.8rem;
+
+    margin-bottom: 12px;
+}
+
+
+.ending-card h2 {
+    font-size: 2rem;
+
+    margin-bottom: 25px;
+}
+
+
+.ending-card p {
+    font-size: 1.15rem;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+}
+
+
+.ending-card h3 {
+    margin-top: 30px;
+
+    font-size: 1.6rem;
+
+    color: #4e6278;
+}
+
+
+/* LITTLE LOUIS HINT */
+
+.louis-boop-note {
+    position: relative;
+
+    z-index: 3;
+
+    margin-top: 38px;
+
+    padding: 10px 18px;
+
+    background:
+        rgba(255, 255, 255, .12);
+
+    border:
+        1px solid rgba(255, 255, 255, .25);
+
+    border-radius: 25px;
+
+    color: #f7f2e8;
+
+    font-size: .95rem;
+    font-weight: 600;
+
+    text-align: center;
+
+    opacity: .9;
+}
+
+
+/* -------------------------------- */
+/*          WANDERING LOUIS         */
+/* -------------------------------- */
+
+#louis-walker {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 150px;
+    height: 150px;
+
+    z-index: 9998;
+
+    pointer-events: auto;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform:
+        translate3d(40px, 40px, 0)
+        scaleX(1);
+
+    transform-origin:
+        center center;
+
+    will-change:
+        transform;
+
+    transition:
+        opacity .4s ease;
+}
+
+
+body.started #louis-walker {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+#louis-sprite {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    transform-origin:
+        center bottom;
+}
+
+
+#louis-walker.idle #louis-sprite {
+    animation:
+        louisIdleBob 1.7s
+        ease-in-out infinite;
+}
+
+
+@keyframes louisIdleBob {
+
+    0% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-3px);
+    }
+
+    100% {
+        transform:
+            translateY(0);
+    }
+
+}

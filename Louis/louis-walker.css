@@ -1,0 +1,202 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 220vh;
+
+    background: #eef2e8;
+
+    font-family: Arial, sans-serif;
+
+    color: #2f3742;
+
+    overflow-x: hidden;
+}
+
+
+/* -------------------------------- */
+/*           TOP TEST AREA          */
+/* -------------------------------- */
+
+.test-page {
+    padding: 80px;
+
+    text-align: center;
+}
+
+.test-page h1 {
+    margin-bottom: 15px;
+}
+
+
+/* -------------------------------- */
+/*           SCROLL SPACE           */
+/* -------------------------------- */
+
+.scroll-space {
+    height: 900px;
+}
+
+
+/* -------------------------------- */
+/*       TEMP BUTTON TEST AREA      */
+/* -------------------------------- */
+
+.button-test-area {
+    min-height: 500px;
+
+    padding: 80px 20px;
+
+    text-align: center;
+
+    background: #e1e5ea;
+}
+
+.button-test-area h2 {
+    margin-bottom: 25px;
+}
+
+
+/* -------------------------------- */
+/*            BUTTON ROW            */
+/* -------------------------------- */
+
+.button-row {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 25px;
+
+    flex-wrap: wrap;
+}
+
+
+/* -------------------------------- */
+/*           TEST BUTTONS           */
+/* -------------------------------- */
+
+.test-button {
+    padding: 14px 28px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #60758c;
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease;
+}
+
+.test-button:hover {
+    background: #465b71;
+
+    transform: scale(1.05);
+}
+
+.test-button:active {
+    transform: scale(0.96);
+}
+
+
+/* -------------------------------- */
+/*          BUTTON MESSAGE          */
+/* -------------------------------- */
+
+#button-message {
+    min-height: 30px;
+
+    margin-top: 25px;
+
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+
+/* -------------------------------- */
+/*          LITTLE LOUIS            */
+/* -------------------------------- */
+
+#louis-walker {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 150px;
+    height: 150px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    transform:
+        translate3d(40px, 40px, 0)
+        scaleX(1);
+
+    transform-origin: center center;
+
+    will-change: transform;
+}
+
+
+/* -------------------------------- */
+/*           SPRITE IMAGE           */
+/* -------------------------------- */
+
+#louis-sprite {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    transform-origin: center bottom;
+}
+
+
+/* -------------------------------- */
+/*        SUBTLE IDLE MOTION        */
+/* -------------------------------- */
+
+#louis-walker.idle #louis-sprite {
+    animation:
+        louisIdleBob 1.7s ease-in-out infinite;
+}
+
+
+@keyframes louisIdleBob {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
