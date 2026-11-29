@@ -595,7 +595,7 @@ const louisIdleFrames = [
 
 const louisWalkFrames = [
   'Media/Sprite/Louis Sprite Frames/Louis walk  1.png',
-  'Media/Sprite/Louis Sprite Frames/Louis walk 2.png',
+  'Media/Sprite/Louis Sprite Frames/louis walk 2.png',
   'Media/Sprite/Louis Sprite Frames/Louis walk 3.png',
   'Media/Sprite/Louis Sprite Frames/Louis walk 4.png',
   'Media/Sprite/Louis Sprite Frames/Louis walk 5.png',
