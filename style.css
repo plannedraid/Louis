@@ -810,6 +810,9 @@ body.started #site-content {
 
     box-shadow:
         0 16px 45px rgba(0, 0, 0, .45);
+
+        transform: translateZ(0);
+backface-visibility: hidden;
 }
 
 
