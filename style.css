@@ -585,7 +585,7 @@ body.started #site-content {
 
     flex-shrink: 0;
 
-    position: sticky;
+    position: relative;
 
     top: 40px;
 }

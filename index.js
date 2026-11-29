@@ -26,7 +26,7 @@ const louisVideos = [
   'Media/Louis (19).mp4',
 
   // NORMAL LOUIS
-  'Media/Louis (3).mp4',
+  'Media/Louis (3).MP4',
   'Media/Louis (4).mp4',
   'Media/Louis (5).mp4',
   'Media/Louis (20).mp4',
@@ -35,13 +35,13 @@ const louisVideos = [
   'Media/Louis (25).mp4',
   'Media/Louis (26).mp4',
   'Media/Louis (27).mp4',
-  'Media/Louis (28).mp4',
+  'Media/Louis (28).MP4',
   'Media/IMG_6396.MOV',
   'Media/IMG_6398.MOV',
 
   // AI CHAOS 😂
-  'Media/Louis (1).mp4',
-  'Media/Louis (2).mp4',
+  'Media/Louis (1).MP4',
+  'Media/Louis (2).MP4',
   'Media/Louis (6).mp4',
   'Media/Louis (21).mp4',
   'Media/Louis (22).mp4'
